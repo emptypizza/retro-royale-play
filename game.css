@@ -40,7 +40,9 @@ button:hover{color:#fff}
 .subtitle i{flex:1;height:2px;background:linear-gradient(90deg,transparent,#ffc857);position:relative}
 .subtitle i::after{content:"";width:.35em;aspect-ratio:1;background:#ffce53;position:absolute;right:0;top:50%;transform:translateY(-50%) rotate(45deg)}
 .subtitle i:last-child{transform:rotate(180deg)}
-.actions{width:73%;margin:clamp(20px,5.8vh,68px) auto 0;display:grid;gap:clamp(10px,1.6vh,23px);filter:drop-shadow(0 5px #041d1f80)}
+.actions{width:80%;margin:clamp(20px,5.8vh,68px) auto 0;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(10px,1.6vh,23px);filter:drop-shadow(0 5px #041d1f80)}
+.actions .primary{grid-column:1/-1}
+.actions .big:not(.primary){font-size:clamp(13px,min(1.45vw,2.87vh),32px);padding-inline:.3em;gap:.37em;white-space:nowrap;min-height:3em}
 .big{position:relative;isolation:isolate;clip-path:var(--corner);padding:.04em .9em .26em;min-height:2.72em;gap:.54em;font-size:clamp(21px,min(2vw,3.7vh),40px);letter-spacing:.06em;background:#0e2527;transition:transform .13s,filter .13s;text-shadow:0 2px #112525}
 .big svg{width:1.09em;height:1.09em}
 .big::before{inset:var(--px);background:linear-gradient(#caead0 15%,#7ab5a4 70%,#346865 70%)}
@@ -120,6 +122,7 @@ dialog::backdrop{background:#021719c9;backdrop-filter:blur(6px)}
   .help span{display:none}
   #home{top:auto;bottom:max(7.7dvh,calc(env(safe-area-inset-bottom) + 26px));left:50%;transform:translateX(-50%);width:min(86vw,49dvh)}
   .actions{margin:3.4dvh auto 0;gap:1.2dvh;width:84%}
+  .actions .big:not(.primary){font-size:clamp(14px,min(4.1vw,2.15dvh),23px);min-height:3.35em}
   .big{min-height:clamp(47px,7.4dvh,78px);font-size:clamp(19px,2.7dvh,29px)}
   .subtitle{font-size:clamp(16px,2.2dvh,24px)}
   footer{bottom:max(8px,env(safe-area-inset-bottom));font-size:12px}
@@ -136,6 +139,7 @@ dialog::backdrop{background:#021719c9;backdrop-filter:blur(6px)}
   nav{gap:8px}
   #home{width:min(35vw,68vh)}
   .actions{margin:4vh auto 0;gap:7px;width:80%}
+  .actions .big:not(.primary){font-size:clamp(11px,3.45vh,16px);min-height:3.12em}
   .big{font-size:clamp(14px,4.2vh,21px);min-height:2.85em}
   .subtitle{font-size:clamp(12px,3.5vh,16px);margin-top:0}
   footer{bottom:1%;font-size:11px}

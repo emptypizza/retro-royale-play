@@ -5,7 +5,7 @@ const labels = ['매그러스 호위 원정', '매그러스 프런티어', '카�
 let player, state, hand, pending, modal = '', audio, toastTimer, muted = false, inGame = false
 let direction = 0, firing = 0, stickId = null, strikeId = null
 const base = 'Build/Royale'
-const revision = '?v=797ba87ab2cc46a5'
+const revision = '?v=14fc05b7d947b4ec'
 const send = (method, value) => player?.SendMessage('RoyaleWebPlayer', method, value)
 const button = (action, text, primary = false) => '<button class="big' + (primary ? ' primary' : '') + '" data-action="' + action + '">' + text + '</button>'
 
@@ -95,14 +95,17 @@ function dismiss() {
   if (inGame) pause(false)
 }
 function help(mode) {
-  const escort = mode === 0
-  const rows = escort
+  const escort = mode === 0, online = mode === -1
+  const rows = online
+    ? (touch ? [['왼쪽 패드 · 땅 터치','한 칸씩 이동'],['검 길게','가까운 적 공격'],['카드 · 파동','소환과 회복'],['원정대','친구 초대와 월드 이동'],['마차로','마차 곁으로 돌아가기']] :
+      [['WASD / 우클릭','한 칸씩 이동 · 목적지 선택'],['J / 왼쪽 클릭 유지','가까운 적 공격'],['1 / 2 / 3 · Space','호위대 소환 · 파동'],['F / R','동행 전환 · 마차로 복귀'],['P / E / M','원정대 · 감정 표현 · 지도']])
+    : escort
     ? (touch ? [['왼쪽 패드','상하좌우 이동'],['공격 길게','가까운 적 공격'],['카드 터치','호위대 소환'],['광역 파동','회복과 밀치기']] :
       [['WASD / 방향키','한 칸 이동 · 길게 누르면 연속'],['왼쪽 클릭 유지','가까운 적 공격'],['1 / 2 / 3','손패의 호위대 소환'],['Space','광역 파동으로 회복과 밀치기'],['Enter','시작 · 재도전']])
     : (touch ? [['왼쪽 스틱','이동'],['오른쪽 스틱','밀어서 조준과 공격'],['화면 버튼','구르기 · 달리기 · 재장전 · 교체']] :
       [['WASD','이동'],['마우스','조준 · 왼쪽 클릭으로 공격'],['Shift / Space','달리기 · 구르기'],['R / Q · E','재장전 · 장비 교체'],['Enter','재도전']])
-  openPanel('help','조작법','<div class="tabs"><button data-action="guide-escort" aria-pressed="'+escort+'">호위 원정</button><button data-action="guide-survival" aria-pressed="'+!escort+'">생존전</button></div><p>' +
-    (escort ? '성배마차가 귀환문에 닿으면 승리합니다. 적이 가까워지면 마차가 멈춰요. 금화 3개로 동료 한 명을 부르고, 위급할 때 마차 곁에서 파동을 쓰세요.' : '봇 9명과 최대 180초 동안 겨룹니다. 마지막까지 살아남거나, 보급 상자 7개를 모은 뒤 귀환문 안에서 3초간 움직이지 않고 탈출하세요.') +
+  openPanel('help','조작법','<div class="tabs">' + (inGame?'':'<button data-action="guide-online" aria-pressed="'+online+'">온라인</button>')+'<button data-action="guide-escort" aria-pressed="'+escort+'">혼자 원정</button><button data-action="guide-survival" aria-pressed="'+(!escort&&!online)+'">생존전</button></div><p>' +
+    (online ? '친구 초대 링크로 같은 월드에 모여 성배마차와 함께 숲과 다리를 지나세요. 전투와 수집에 참여하면 명예를 얻습니다. 메뉴를 열어도 원정은 계속됩니다.' : escort ? '성배마차가 귀환문에 닿으면 승리합니다. 적이 가까워지면 마차가 멈춰요. 금화 3개로 동료 한 명을 부르고, 위급할 때 마차 곁에서 파동을 쓰세요.' : '봇 9명과 최대 180초 동안 겨룹니다. 마지막까지 살아남거나, 보급 상자 7개를 모은 뒤 귀환문 안에서 3초간 움직이지 않고 탈출하세요.') +
     '</p><div class="guide">'+rows.map(row => '<span>'+row[0]+'</span><span>'+row[1]+'</span>').join('')+'</div>'+button('close',inGame?'계속하기':'확인',true))
 }
 function pauseMenu() {
@@ -247,6 +250,7 @@ async function start(scene) {
 
 function act(action) {
   switch (action) {
+    case 'online': return location.assign('online/')
     case 'escort': return start(0)
     case 'survival':
       return openPanel('survival','생존전','<p>마지막 한 명이 되거나 보급 상자 7개를 모아 탈출하세요. 전장을 선택하면 곧바로 시작합니다.</p>' +
@@ -261,7 +265,8 @@ function act(action) {
     case 'home': return home()
     case 'close': return dismiss()
     case 'reload': return location.reload()
-    case 'help': return help(inGame ? state.scene : 0)
+    case 'help': return help(inGame ? state.scene : -1)
+    case 'guide-online': return help(-1)
     case 'guide-escort': return help(0)
     case 'guide-survival': return help(1)
     case 'sound':
@@ -271,7 +276,7 @@ function act(action) {
       break
     case 'fullscreen': toggleScreen(); break
     case 'credits':
-      return openPanel('credits','제작 정보','<strong>RETRO ROYALE · GGHF</strong><p>매그러스 호위 원정과 두 생존 전장을 담은 Unity 웹 버전입니다. 원정 점수와 해금 기록은 이 브라우저에 저장됩니다. 사이트 데이터를 지우면 기록도 삭제됩니다.</p><p>타이틀 일러스트는 게임 캐릭터를 바탕으로 AI를 활용해 제작했습니다.</p><p>글꼴 안내　<a href="Galmuri-OFL.txt" target="_blank" rel="noopener">Galmuri</a>　<a href="Pretendard-OFL.txt" target="_blank" rel="noopener">Pretendard</a></p>'+button('close','확인',true))
+      return openPanel('credits','제작 정보','<strong>RETRO ROYALE · GGHF</strong><p>실시간 온라인 원정과 혼자 하는 Unity 원정, 두 생존 전장을 담았습니다.</p><p>온라인 별명과 외형, 명예와 승리는 서버에, 익명 접속 키와 혼자 한 기록은 이 브라우저에 저장합니다. 사이트 데이터를 지우면 기록을 이어갈 수 없습니다.</p><p>타이틀 일러스트는 게임 캐릭터를 바탕으로 AI를 활용해 제작했습니다.</p><p><a href="online/THREE-LICENSE.txt" target="_blank" rel="noopener">Three.js</a>　<a href="Galmuri-OFL.txt" target="_blank" rel="noopener">Galmuri</a>　<a href="Pretendard-OFL.txt" target="_blank" rel="noopener">Pretendard</a></p>'+button('close','확인',true))
   }
   if (inGame && !dialog.open) canvas.focus({preventScroll:true})
 }
@@ -287,7 +292,7 @@ dialog.addEventListener('click',e=>{if(e.target === dialog) dismiss()})
 document.addEventListener('keydown',e=>{
   if (e.repeat || dialog.open || !loader.hidden) return
   if (inGame && e.key === 'Escape') { e.preventDefault();pauseMenu() }
-  else if (!inGame && e.key === 'Enter' && !e.target.closest('button')) { e.preventDefault();clickSound();start(0) }
+  else if (!inGame && e.key === 'Enter' && !e.target.closest('button')) { e.preventDefault();clickSound();act('online') }
 })
 document.addEventListener('visibilitychange',()=>{
   if (document.hidden && inGame && !dialog.open) pauseMenu()
