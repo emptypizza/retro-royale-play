@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+  <meta name="theme-color" content="#082e2d">
+  <meta name="description" content="영웅을 움직여 성배마차를 지키세요. 세 구간의 매그러스 호위 원정과 두 가지 생존전을 브라우저에서 즐길 수 있습니다.">
+  <meta property="og:title" content="RETRO ROYALE · 매그러스 호위 원정">
+  <meta property="og:description" content="전사, 궁수, 치유사를 불러 숲 너머 귀환문까지 성배마차를 호위하세요.">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://emptypizza.github.io/retro-royale-play/">
+  <meta property="og:image" content="https://emptypizza.github.io/retro-royale-play/share.png">
+  <meta property="og:image:alt" content="성배마차와 작은 호위대가 달리는 숲길">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="chalice.svg">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="preload" href="expedition.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="Galmuri11-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="game.css?v=797ba87ab2cc46a5">
+  <title>RETRO ROYALE · 매그러스 호위 원정</title>
+</head>
+<body data-screen="home">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M2 9h4V7h2V5h2V3h2v18h-2v-2H8v-2H6v-2H2zm13-1h2v2h1v4h-1v2h-2zm3-4h2v2h2v3h1v6h-1v3h-2v2h-2v-3h2V7h-2z"/></symbol>
+  <symbol id="muted" viewBox="0 0 24 24"><path d="M2 9h4V7h2V5h2V3h2v18h-2v-2H8v-2H6v-2H2zm12-1h2v1h1v1h1v1h1v-1h1V9h1V8h2v3h-2v2h2v3h-2v-1h-1v-1h-1v-1h-1v1h-1v1h-1v1h-2v-3h2v-2h-2z"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M2 2h8v3H5v5H2zm12 0h8v8h-3V5h-5zM2 14h3v5h5v3H2zm17 0h3v8h-8v-3h5z"/></symbol>
+  <symbol id="contract" viewBox="0 0 24 24"><path d="M2 7h5V2h3v8H2zm12-5h3v5h5v3h-8zM2 14h8v8H7v-5H2zm12 0h8v3h-5v5h-3z"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M1 4h8v1h2v1h2V5h2V4h8v15h-8v1H9v-1H1zm2 2v11h6v1h2V8H9V7H8V6zm18 0h-5v1h-1v1h-2v10h2v-1h6z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M5 2h3v2h3v2h3v2h3v2h3v4h-3v2h-3v2h-3v2H8v2H5z"/></symbol>
+  <symbol id="swords" viewBox="0 0 24 24"><path d="M2 2h4l11 11 2-2 2 2-2 2 3 3-3 3-3-3-2 2-2-2 2-2L2 5zm20 0v4l-7 6-3-3 7-7zM8 12l3 3-2 2 2 2-2 2-2-2-3 3-3-3 3-3-2-2 2-2 2 2z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 3l7 7 7-7 2 2-7 7 7 7-2 2-7-7-7 7-2-2 7-7-7-7z"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M2 11l10-9 10 9v2h-3v8h-5v-6h-4v6H5v-8H2z"/></symbol>
+  <symbol id="spark" viewBox="0 0 16 16"><path d="M7 0h2v4h2v2h2v1h3v2h-3v1h-2v2H9v4H7v-4H5v-2H3V9H0V7h3V6h2V4h2z"/></symbol>
+</defs></svg>
+<main id="app">
+  <div id="scenery" aria-hidden="true"><div id="motes"></div></div>
+  <header id="toolbar">
+    <div class="brand"><img src="chalice.svg" width="38" height="38" alt="">GGHF</div>
+    <div id="playingLabel" hidden><button class="icon" data-action="pause" title="일시정지 (Esc)" aria-label="일시정지"><svg><use href="#pause"/></svg></button><span id="modeName"></span></div>
+    <nav aria-label="게임 설정">
+      <button class="icon help" data-action="help" title="조작법" aria-label="조작법"><svg><use href="#book"/></svg><span>조작법</span></button>
+      <button class="icon" data-action="sound" title="소리 끄기" aria-label="소리 끄기"><svg><use href="#sound"/></svg></button>
+      <button class="icon" data-action="fullscreen" title="전체 화면" aria-label="전체 화면"><svg><use href="#expand"/></svg></button>
+    </nav>
+  </header>
+  <section id="home" aria-label="타이틀 화면">
+    <h1><img id="wordmark" src="title.svg" alt="RETRO ROYALE"><span class="subtitle"><i></i>매그러스 호위 원정<i></i></span></h1>
+    <div class="actions">
+      <button class="big primary" data-action="escort"><svg><use href="#play"/></svg>원정 시작</button>
+      <button class="big" data-action="survival"><svg><use href="#swords"/></svg>생존전</button>
+    </div>
+  </section>
+  <footer><span>v1.0.0</span><button class="credits" data-action="credits">제작 정보</button></footer>
+  <section id="stage" hidden aria-label="게임 화면">
+    <div id="screen">
+      <canvas id="game" width="1280" height="720" tabindex="0" aria-label="RETRO ROYALE 게임"></canvas>
+      <div id="pads" hidden>
+        <div id="stick" aria-label="이동 패드" role="group"><b></b></div>
+        <button id="strike" aria-label="공격"><svg><use href="#swords"/></svg>공격</button>
+      </div>
+    </div>
+    <div id="touchDeck" hidden aria-label="세로 화면 조작"></div>
+    <p class="orientation">기기를 가로로 돌리면 더 크게 플레이할 수 있어요.</p>
+  </section>
+  <section id="loader" hidden aria-live="polite">
+    <img src="chalice.svg" width="54" height="54" alt="">
+    <h2 id="loadingTitle">원정을 준비하고 있어요</h2>
+    <progress value="0" max="100"></progress><span id="percent"></span>
+  </section>
+  <dialog id="dialog" aria-labelledby="heading">
+    <div class="panel">
+      <div class="paneltop"><h2 id="heading"></h2><button class="icon" data-action="close" aria-label="닫기"><svg><use href="#close"/></svg></button></div>
+      <div id="content"></div>
+    </div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <noscript>이 게임을 실행하려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+</main>
+<script type="module" src="game.js?v=797ba87ab2cc46a5"></script>
+</body>
+</html>
