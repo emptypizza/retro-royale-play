@@ -5,7 +5,7 @@ const labels = ['매그러스 호위 원정', '매그러스 프런티어', '카�
 let player, state, hand, pending, modal = '', audio, toastTimer, muted = false, inGame = false
 let direction = 0, firing = 0, stickId = null, strikeId = null
 const base = 'Build/Royale'
-const revision = '?v=14fc05b7d947b4ec'
+const revision = '?v=bd465afac2fc38cf'
 const send = (method, value) => player?.SendMessage('RoyaleWebPlayer', method, value)
 const button = (action, text, primary = false) => '<button class="big' + (primary ? ' primary' : '') + '" data-action="' + action + '">' + text + '</button>'
 
@@ -97,15 +97,15 @@ function dismiss() {
 function help(mode) {
   const escort = mode === 0, online = mode === -1
   const rows = online
-    ? (touch ? [['왼쪽 패드 · 땅 터치','한 칸씩 이동'],['검 길게','가까운 적 공격'],['카드 · 파동','소환과 회복'],['원정대','친구 초대와 월드 이동'],['마차로','마차 곁으로 돌아가기']] :
-      [['WASD / 우클릭','한 칸씩 이동 · 목적지 선택'],['J / 왼쪽 클릭 유지','가까운 적 공격'],['1 / 2 / 3 · Space','호위대 소환 · 파동'],['F / R','동행 전환 · 마차로 복귀'],['P / E / M','원정대 · 감정 표현 · 지도']])
+    ? (touch ? [['왼쪽 패드 · 땅 터치','한 칸씩 이동'],['민트 방패 터치','엄폐 위치로 이동'],['검 길게','가까운 적 공격'],['카드 · 파동','소환과 회복'],['원정대','친구 초대와 월드 이동'],['마차로','마차 곁으로 돌아가기']] :
+      [['WASD / 우클릭','한 칸씩 이동 · 목적지 선택'],['민트 방패 우클릭','엄폐 위치로 이동'],['J / 왼쪽 클릭 유지','가까운 적 공격'],['1 / 2 / 3 · Space','호위대 소환 · 파동'],['F / R','동행 전환 · 마차로 복귀'],['P / E / M','원정대 · 감정 표현 · 지도']])
     : escort
     ? (touch ? [['왼쪽 패드','상하좌우 이동'],['공격 길게','가까운 적 공격'],['카드 터치','호위대 소환'],['광역 파동','회복과 밀치기']] :
       [['WASD / 방향키','한 칸 이동 · 길게 누르면 연속'],['왼쪽 클릭 유지','가까운 적 공격'],['1 / 2 / 3','손패의 호위대 소환'],['Space','광역 파동으로 회복과 밀치기'],['Enter','시작 · 재도전']])
     : (touch ? [['왼쪽 스틱','이동'],['오른쪽 스틱','밀어서 조준과 공격'],['화면 버튼','구르기 · 달리기 · 재장전 · 교체']] :
       [['WASD','이동'],['마우스','조준 · 왼쪽 클릭으로 공격'],['Shift / Space','달리기 · 구르기'],['R / Q · E','재장전 · 장비 교체'],['Enter','재도전']])
   openPanel('help','조작법','<div class="tabs">' + (inGame?'':'<button data-action="guide-online" aria-pressed="'+online+'">온라인</button>')+'<button data-action="guide-escort" aria-pressed="'+escort+'">혼자 원정</button><button data-action="guide-survival" aria-pressed="'+(!escort&&!online)+'">생존전</button></div><p>' +
-    (online ? '친구 초대 링크로 같은 월드에 모여 성배마차와 함께 숲과 다리를 지나세요. 전투와 수집에 참여하면 명예를 얻습니다. 메뉴를 열어도 원정은 계속됩니다.' : escort ? '성배마차가 귀환문에 닿으면 승리합니다. 적이 가까워지면 마차가 멈춰요. 금화 3개로 동료 한 명을 부르고, 위급할 때 마차 곁에서 파동을 쓰세요.' : '봇 9명과 최대 180초 동안 겨룹니다. 마지막까지 살아남거나, 보급 상자 7개를 모은 뒤 귀환문 안에서 3초간 움직이지 않고 탈출하세요.') +
+    (online ? '친구와 같은 월드에서 성배마차를 지키세요. 민트색 방패가 있는 엄폐물 뒤에서는 슬라임의 조준 공격과 보스의 충격파를 피할 수 있어요. 메뉴를 열어도 원정은 계속됩니다.' : escort ? '성배마차가 귀환문에 닿으면 승리합니다. 적이 가까워지면 마차가 멈춰요. 금화 3개로 동료 한 명을 부르고, 위급할 때 마차 곁에서 파동을 쓰세요.' : '봇 9명과 최대 180초 동안 겨룹니다. 마지막까지 살아남거나, 보급 상자 7개를 모은 뒤 귀환문 안에서 3초간 움직이지 않고 탈출하세요.') +
     '</p><div class="guide">'+rows.map(row => '<span>'+row[0]+'</span><span>'+row[1]+'</span>').join('')+'</div>'+button('close',inGame?'계속하기':'확인',true))
 }
 function pauseMenu() {
